@@ -1,0 +1,3800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JXShop - Tienda Premium</title>
+    <style>
+        /* ESTILOS BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #e8eaed;
+            overflow-x: hidden;
+        }
+
+        /* HEADER Y NAVEGACIÓN */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #FF6B35;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .logo-image {
+            width: 45px;
+            height: 45px;
+            background-color: #FF6B35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .cart-btn {
+            position: relative;
+            background-color: #3c4043;
+            color: #e8eaed;
+            padding: 8px 15px;
+            border: 1px solid #5f6368;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: #4a4d50;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #FF6B35;
+            color: #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .language-selector {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            background-color: #3c4043;
+            color: #e8eaed;
+            padding: 8px 15px;
+            border: 1px solid #5f6368;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-btn:hover {
+            background-color: #4a4d50;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #2d2e30;
+            min-width: 140px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border-radius: 5px;
+            overflow: hidden;
+            top: 45px;
+            right: 0;
+            border: 1px solid #5f6368;
+        }
+
+        .dropdown-content a {
+            color: #e8eaed;
+            padding: 10px 12px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #3c4043;
+        }
+
+        .auth-btn {
+            background-color: #FF6B35;
+            color: #202124;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .auth-btn:hover {
+            background-color: #e55a2b;
+        }
+
+        .categories-bar {
+            background-color: #000000;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            border-top: 1px solid #5f6368;
+        }
+
+        .category-container {
+            position: relative;
+        }
+
+        .category-btn {
+            background-color: transparent;
+            color: #e8eaed;
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .category-btn:hover {
+            background-color: #3c4043;
+        }
+
+        .category-dropdown {
+            display: none;
+            position: absolute;
+            background-color: #2d2e30;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border-radius: 5px;
+            overflow: hidden;
+            top: 100%;
+            left: 0;
+            border: 1px solid #5f6368;
+        }
+
+        .category-container:hover .category-dropdown {
+            display: block;
+        }
+
+        .subcategory-item {
+            color: #e8eaed;
+            padding: 12px 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border-bottom: 1px solid #3c4043;
+        }
+
+        .subcategory-item:last-child {
+            border-bottom: none;
+        }
+
+        .subcategory-item:hover {
+            background-color: #3c4043;
+        }
+
+        .subcategory-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #3c4043;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 120px);
+        }
+
+        .products-section {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: #2d2e30;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-bar h2 {
+            color: #FF6B35;
+            font-size: 18px;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid #5f6368;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            background-color: #3c4043;
+            color: #e8eaed;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: #000000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #3c4043;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.4);
+            border-color: #FF6B35;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            background: linear-gradient(135deg, #FF6B35  0%, #FF8C42  100%);
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-brand {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background-color: rgba(0,0,0,0.7);
+            color: #FF6B35;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e8eaed;
+            margin-bottom: 8px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #FF6B35;
+            font-weight: bold;
+        }
+
+        .product-stock {
+            font-size: 12px;
+            color: #9aa0a6;
+            background-color: #3c4043;
+            padding: 4px 8px;
+            border-radius: 15px;
+        }
+
+        .product-stock.low {
+            color: #FF6B35;
+        }
+
+        .product-stock.medium {
+            color: #fdd663;
+        }
+
+        .product-stock.high {
+            color: #81c995;
+        }
+
+        .product-stock.out {
+            color: #FF6B35;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            width: 100%;
+            background-color: #000000;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            border-top: 1px solid #3c4043;
+        }
+
+        .sidebar h2 {
+            color: #FF6B35;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .sidebar-content {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-content.show {
+            opacity: 1;
+        }
+
+        .brand-item {
+            background-color: #3c4043;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #5f6368;
+        }
+
+        .brand-item:hover {
+            background-color: #4a4d50;
+            transform: translateX(5px);
+            border-color: #FF6B35;
+        }
+
+        .brand-item.active {
+            background-color: #FF6B35;
+            color: #202124;
+            border-color: #FF6B35;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            background-color: #FF6B35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #202124;
+            overflow: hidden;
+            font-size: 16px;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* MODALES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #000000;
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border: 1px solid #5f6368;
+        }
+
+        .modal-content.large {
+            max-width: 600px;
+        }
+
+        .modal-content h2 {
+            color: #FF6B35;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #9aa0a6;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #5f6368;
+            border-radius: 5px;
+            font-size: 14px;
+            background-color: #202124;
+            color: #e8eaed;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FF6B35;
+            background-color: #292a2d;
+        }
+
+        .error-message {
+            color: #FF6B35;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #FF6B35;
+            color: #202124;
+        }
+
+        .btn-primary:hover {
+            background-color: #e55a2b;
+        }
+
+        .btn-secondary {
+            background-color: #3c4043;
+            color: #e8eaed;
+            border: 1px solid #5f6368;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4a4d50;
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 15px;
+            color: #9aa0a6;
+            cursor: pointer;
+        }
+
+        .toggle-auth:hover {
+            color: #FF6B35;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background-color: #FF6B35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #202124;
+        }
+/* MODAL DE CARGA */
+/* MODAL DE CARGA - PANTALLA NEGRA COMPLETA */
+.loading-modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000; /* NEGRO COMPLETO */
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+}
+
+.loading-spinner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.loading-text {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Para móviles */
+@media (max-width: 768px) {
+    .loading-spinner {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 15px;
+    }
+    
+    .loading-text {
+        font-size: 16px;
+    }
+}
+        /* DETALLE DE PRODUCTO - MEJORADO PARA MÓVIL */
+.product-detail-modal {
+    display: none;
+    position: fixed;
+    z-index: 2500;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.product-detail-content {
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 1000px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 30px;
+    border: 1px solid rgb(51, 51, 51);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.product-detail-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.product-detail-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(138, 180, 248, 0.3);
+    max-width: 100%;
+    max-height: 400px;
+    padding: 20px;
+    transition: transform 0.3s ease;
+    aspect-ratio: 1/1; /* Hace que la imagen sea cuadrada */
+}
+
+.product-detail-image img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #ffffff;
+    transition: transform 0.3s ease;
+    cursor: zoom-in;
+}
+
+/* ✅ EFECTO ZOOM AL PASAR EL CURSOR */
+.product-detail-image:hover img {
+    transform: scale(1.8); /* Zoom reducido para mejor experiencia móvil */
+}
+
+/* Cuando no hay imagen, mantener el gradiente sin zoom */
+.product-detail-image:not(:has(img)) {
+    width: 300px;
+    height: 300px;
+    font-size: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+    cursor: default;
+}
+
+.product-detail-image:not(:has(img)):hover {
+    transform: none;
+}
+
+        .product-detail-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .close-detail {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .close-detail:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .detail-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .detail-brand-badge {
+            background-color: #FF6B35;
+            color: #000000;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 0;
+            line-height: 1.2;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-section-title {
+            font-size: 13px;
+            color: #9aa0a6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .detail-description {
+            font-size: 15px;
+            color: #e8eaed;
+            line-height: 1.6;
+        }
+
+        .detail-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-info-card {
+            background: linear-gradient(135deg, rgba(138, 180, 248, 0.1) 0%, rgba(138, 180, 248, 0.05) 100%);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(138, 180, 248, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .detail-info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(138, 180, 248, 0.5);
+        }
+
+        .detail-info-label {
+            color: #9aa0a6;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-info-value {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .detail-info-value.price {
+            color: #FF6B35;
+            font-size: 24px;
+        }
+
+        .detail-info-value.stock {
+            color: #81c995;
+        }
+
+        .detail-info-value.stock.low {
+            color: #FF6B35;
+        }
+
+        .detail-info-value.stock.medium {
+            color: #fdd663;
+        }
+
+        .detail-info-value.stock.out {
+            color: #FF6B35;
+        }
+
+        .add-to-cart-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .quantity-btn {
+            background-color: #3c4043;
+            color: #e8eaed;
+            border: 1px solid #5f6368;
+            width: 35px;
+            height: 35px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background-color: #4a4d50;
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quantity-input {
+            width: 70px;
+            padding: 8px;
+            border: 1px solid #5f6368;
+            border-radius: 5px;
+            background-color: #202124;
+            color: #e8eaed;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #FF6B35;
+            color: #202124;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-cart-btn:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        .add-cart-btn:disabled {
+            background-color: #3c4043;
+            color: #9aa0a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* CARRITO */
+        .cart-item {
+            background-color: #3c4043;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #5f6368;
+            flex-wrap: wrap;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .cart-item-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e8eaed;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-size: 13px;
+            color: #FF6B35;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .cart-item-total {
+            font-size: 16px;
+            font-weight: bold;
+            color: #FF6B35;
+            margin-left: 15px;
+        }
+
+        .cart-remove-btn {
+            background-color: #FF6B35;
+            color: #202124;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cart-remove-btn:hover {
+            background-color: #ff6b6b;
+        }
+
+        .cart-summary {
+            background-color: #3c4043;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #5f6368;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .cart-summary-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FF6B35;
+            border-top: 2px solid #5f6368;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        /* CAPTCHA */
+        .captcha-container {
+            background-color: #202124;
+            border: 1px solid #5f6368;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .captcha-title {
+            font-size: 13px;
+            color: #9aa0a6;
+            margin-bottom: 12px;
+        }
+
+        #mathCaptcha {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e8eaed;
+            margin: 12px 0;
+            letter-spacing: 2px;
+        }
+
+        #textCaptcha {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e8eaed;
+            background: linear-gradient(45deg, #FF6B35, #FF6B35, #81c995);
+            padding: 12px;
+            border-radius: 8px;
+            letter-spacing: 6px;
+            transform: skewY(-2deg);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin: 12px 0;
+        }
+
+        /* NOTIFICACIONES */
+        .notification-modal {
+            display: none;
+            position: fixed;
+            z-index: 4000;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #2d2e30;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border: 2px solid #FF6B35;
+            text-align: center;
+            min-width: 300px;
+            max-width: 90%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translate(-50%, -60%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%);
+                opacity: 1;
+            }
+        }
+
+        .notification-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .notification-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FF6B35;
+            margin-bottom: 12px;
+        }
+
+        .notification-message {
+            font-size: 15px;
+            color: #e8eaed;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .notification-btn {
+            background-color: #FF6B35;
+            color: #202124;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .notification-btn:hover {
+            background-color: #e55a2b;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            z-index: 3500;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        /* TARJETAS GUARDADAS */
+        .saved-cards-section {
+            margin-bottom: 15px;
+        }
+        
+        .saved-card {
+            background-color: #3c4043;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 1px solid #5f6368;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .saved-card:hover {
+            background-color: #4a4d50;
+            border-color: #FF6B35;
+        }
+        
+        .saved-card.active {
+            background-color: rgba(138, 180, 248, 0.2);
+            border-color: #FF6B35;
+        }
+        
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-type {
+            font-weight: bold;
+            color: #FF6B35;
+            font-size: 14px;
+        }
+        
+        .card-number {
+            font-family: monospace;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        
+        .add-new-card-btn {
+            background-color: transparent;
+            color: #FF6B35;
+            border: 1px dashed #FF6B35;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+        
+        .add-new-card-btn:hover {
+            background-color: rgba(138, 180, 248, 0.1);
+        }
+        
+        .save-card-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px;
+            background-color: rgba(138, 180, 248, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(138, 180, 248, 0.3);
+        }
+        
+        .save-card-checkbox input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .save-card-checkbox label {
+            color: #e8eaed !important;
+            font-weight: 500 !important;
+            cursor: pointer;
+            margin: 0 !important;
+            font-size: 13px;
+        }
+        
+        .delete-card-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: #FF6B35;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+            border-radius: 3px;
+            transition: all 0.3s;
+            opacity: 0.7;
+        }
+        
+        .delete-card-btn:hover {
+            background-color: rgba(242, 139, 130, 0.2);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding-right: 25px;
+        }
+
+        /* MODAL DE CONFIRMACIÓN */
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            z-index: 5000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirm-modal-content {
+            background-color: #2d2e30;
+            padding: 25px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border: 1px solid #5f6368;
+            text-align: center;
+        }
+
+        .confirm-modal h3 {
+            color: #FF6B35;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .confirm-modal p {
+            color: #e8eaed;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .confirm-modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .confirm-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            min-width: 90px;
+        }
+
+        .confirm-delete-btn {
+            background-color: #FF6B35;
+            color: #202124;
+        }
+
+        .confirm-delete-btn:hover {
+            background-color: #ff6b6b;
+        }
+
+        .confirm-cancel-btn {
+            background-color: #3c4043;
+            color: #e8eaed;
+            border: 1px solid #5f6368;
+        }
+
+        .confirm-cancel-btn:hover {
+            background-color: #4a4d50;
+        }
+
+        /* WIDGET SPOTIFY EASTER EGG */
+.spotify-widget {
+    display: none;
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    width: 250px;
+    background: #1e1e1e;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    z-index: 9999;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.widget-header {
+    background: #FF6B35;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.widget-title {
+    color: #000;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.widget-close {
+    background: none;
+    border: none;
+    color: #000;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.widget-content {
+    padding: 12px;
+}
+
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.song-cover {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    background: linear-gradient(45deg, #FF6B35, #FF8C42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+}
+
+.song-details {
+    flex: 1;
+}
+
+.song-name {
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.song-artist {
+    font-size: 11px;
+    color: #9aa0a6;
+}
+
+.progress-bar {
+    height: 3px;
+    background: #333;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: #FF6B35;
+    width: 30%;
+    border-radius: 2px;
+}
+
+.time-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #9aa0a6;
+    margin-bottom: 12px;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: #e8eaed;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.control-btn:hover {
+    color: #FF6B35;
+}
+
+.play-pause {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #FF6B35;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.volume-slider {
+    flex: 1;
+    height: 3px;
+    background: #333;
+    border-radius: 2px;
+    position: relative;
+}
+
+.volume-level {
+    position: absolute;
+    height: 100%;
+    background: #FF6B35;
+    border-radius: 2px;
+    width: 70%;
+}
+
+/* MEJORAS PARA MÓVIL */
+@media (max-width: 768px) {
+    .header {
+        padding: 12px 15px;
+    }
+    
+    .logo {
+        font-size: 18px;
+    }
+    
+    .logo-image {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .header-right {
+        gap: 10px;
+    }
+    
+    .cart-btn, .dropdown-btn, .auth-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .categories-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .category-container {
+        width: 100%;
+    }
+    
+    .category-btn {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 13px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .category-dropdown {
+        position: static;
+        width: 100%;
+        display: none;
+        box-shadow: none;
+        border: none;
+        border-top: 1px solid #3c4043;
+    }
+    
+    .category-container.active .category-dropdown {
+        display: block;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    
+    .product-card {
+        border-radius: 8px;
+    }
+    
+    .product-image {
+        height: 140px;
+        font-size: 50px;
+    }
+    
+    .product-info {
+        padding: 12px;
+    }
+    
+    .product-name {
+        font-size: 14px;
+    }
+    
+    .product-price {
+        font-size: 16px;
+    }
+    
+    .modal {
+        padding: 10px;
+        align-items: flex-start;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        margin-top: 20px;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+    
+    .modal-content.large {
+        max-width: 100%;
+    }
+    
+    .product-detail-content {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        max-height: 85vh;
+    }
+    
+    .product-detail-image {
+        max-height: 300px;
+        padding: 15px;
+    }
+    
+    .detail-title {
+        font-size: 20px;
+    }
+    
+    .detail-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .detail-info-value {
+        font-size: 18px;
+    }
+    
+    .detail-info-value.price {
+        font-size: 20px;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .cart-item-info {
+        width: 100%;
+    }
+    
+    .cart-item-quantity {
+        justify-content: flex-start;
+    }
+    
+    .modal-buttons {
+        flex-direction: column;
+    }
+    
+    .modal-btn {
+        min-width: 100%;
+    }
+    
+    .filter-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .filter-select {
+        width: 100%;
+    }
+    
+    .sidebar {
+        padding: 15px;
+    }
+    
+    .brand-item {
+        padding: 12px;
+    }
+    
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .notification-modal {
+        padding: 20px 25px;
+        min-width: 280px;
+    }
+    
+    .spotify-widget {
+        width: calc(100% - 30px);
+        right: 15px;
+        left: 15px;
+        bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 12px;
+    }
+    
+    .logo {
+        font-size: 16px;
+    }
+    
+    .logo-image {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .product-image {
+        height: 120px;
+        font-size: 40px;
+    }
+    
+    .product-info {
+        padding: 10px;
+    }
+    
+    .product-name {
+        font-size: 13px;
+    }
+    
+    .product-price {
+        font-size: 14px;
+    }
+    
+    .product-stock {
+        font-size: 11px;
+    }
+    
+    .modal-content {
+        padding: 15px;
+    }
+    
+    .product-detail-content {
+        padding: 15px;
+    }
+    
+    .product-detail-image {
+        max-height: 250px;
+        padding: 10px;
+    }
+    
+    .detail-title {
+        font-size: 18px;
+    }
+    
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .spotify-widget {
+        width: calc(100% - 20px);
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+    }
+}
+
+@media (min-width: 769px) {
+    .main-content {
+        flex-direction: row;
+    }
+    
+    .sidebar {
+        width: 300px;
+        border-left: 1px solid #3c4043;
+        border-top: none;
+        max-height: none;
+    }
+    
+    .product-detail-content {
+        flex-direction: row;
+        padding: 40px;
+        gap: 40px;
+    }
+    
+    .product-detail-image {
+        height: 400px;
+        font-size: 150px;
+    }
+    
+    .detail-title {
+        font-size: 32px;
+    }
+    
+    .detail-info-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .header {
+        padding: 20px 50px;
+    }
+    
+    .logo {
+        font-size: 28px;
+    }
+    
+    .logo-image {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    
+    .product-detail-content {
+        max-width: 1000px;
+    }
+    
+    .product-detail-image {
+        height: 500px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Audio oculto para el easter egg -->
+    <audio id="easterEggAudio" loop>
+        <source src="Musicasorpresa.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Widget tipo Spotify (Easter Egg) -->
+    <div class="spotify-widget" id="spotifyWidget">
+        <div class="widget-header">
+            <div class="widget-title">Reproduciendo desde JXShop</div>
+            <button class="widget-close" onclick="closeSpotifyWidget()">✕</button>
+        </div>
+        <div class="widget-content">
+            <div class="song-info">
+                <div class="song-cover">♪</div>
+                <div class="song-details">
+                    <div class="song-name">JXShop Theme</div>
+                    <div class="song-artist">JXOrganización</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="songProgress"></div>
+            </div>
+            <div class="time-info">
+                <span id="currentTime">1:23</span>
+                <span id="totalTime">4:56</span>
+            </div>
+            <div class="player-controls">
+                <button class="control-btn">⏮</button>
+                <button class="control-btn play-pause" id="playPauseBtn">▶</button>
+                <button class="control-btn">⏭</button>
+            </div>
+            <div class="volume-control">
+                <button class="control-btn">🔊</button>
+                <div class="volume-slider">
+                    <div class="volume-level" id="volumeLevel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="loading-modal" id="loadingModal">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <img src="loading.gif" alt="Cargando...">
+            </div>
+            <div class="loading-text" data-translate="loading">Cargando producto...</div>
+        </div>
+    </div>
+    
+    <div class="notification-modal" id="notificationModal">
+        <div class="notification-icon" id="notificationIcon">✓</div>
+        <div class="notification-title" id="notificationTitle">¡Éxito!</div>
+        <div class="notification-message" id="notificationMessage">Operación completada correctamente</div>
+        <button class="notification-btn" onclick="closeNotification()">Aceptar</button>
+    </div>
+
+    <div class="confirm-modal" id="confirmDeleteModal">
+        <div class="confirm-modal-content">
+            <h3 data-translate="confirmDeleteTitle">Confirmar Eliminación</h3>
+            <p id="confirmDeleteMessage" data-translate="confirmDelete">¿Estás seguro de que quieres eliminar esta tarjeta?</p>
+            <div class="confirm-modal-buttons">
+                <button class="confirm-btn confirm-cancel-btn" onclick="closeConfirmModal()" data-translate="cancelDelete">Cancelar</button>
+                <button class="confirm-btn confirm-delete-btn" onclick="confirmDeleteCard()" data-translate="yesDelete">Sí, Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="logo" id="logoEasterEgg">
+            <div class="logo-image">
+                <img src="logo.png" alt="Logo" loading="lazy">
+            </div>
+            <span data-translate="siteName">JXorganización</span>
+        </div>
+        <div class="header-right">
+            <button class="cart-btn" onclick="openCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            
+            <div class="language-selector">
+                <button class="dropdown-btn" onclick="toggleDropdown('langDropdown')">
+                    🌐 <span id="currentLang">Español</span> ▼
+                </button>
+                <div class="dropdown-content" id="langDropdown">
+                    <a href="#" onclick="changeLanguage('es')">🇪🇸 Español</a>
+                    <a href="#" onclick="changeLanguage('en')">🇺🇸 English</a>
+                    <a href="#" onclick="changeLanguage('it')">🇮🇹 Italiano</a>
+                </div>
+            </div>
+            
+            <div id="authSection">
+                <button class="auth-btn" onclick="openModal('login')" data-translate="login">Iniciar Sesión</button>
+            </div>
+            
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">Usuario</span>
+                <button class="dropdown-btn" onclick="logout()" data-translate="logout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-bar">
+        <div class="category-container" id="coffeeCategory">
+            <button class="category-btn">☕ <span data-translate="coffee">Café</span></button>
+            <div class="category-dropdown">
+                <div class="subcategory-item" onclick="selectSubcategory('cafe', 'cappuccino')">
+                    <div class="subcategory-icon">☕</div>
+                    <div data-translate="cappuccino">Cappuccino</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('cafe', 'espresso')">
+                    <div class="subcategory-icon">☕</div>
+                    <div data-translate="espresso">Espresso</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('cafe', 'macchiato')">
+                    <div class="subcategory-icon">☕</div>
+                    <div data-translate="macchiato">Macchiato</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('cafe', 'latte')">
+                    <div class="subcategory-icon">☕</div>
+                    <div data-translate="latte">Café Latte</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('cafe', 'clasico')">
+                    <div class="subcategory-icon">☕</div>
+                    <div data-translate="clasico">Café Clásico</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('cafe', 'all')">
+                    <div class="subcategory-icon">📋</div>
+                    <div data-translate="viewAll">Ver Todos</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-container" id="dairyCategory">
+            <button class="category-btn">🧀 <span data-translate="dairy">Lácteos</span></button>
+            <div class="category-dropdown">
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'mozzarella')">
+                    <div class="subcategory-icon">🧀</div>
+                    <div data-translate="mozzarella">Mozzarella</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'parmesano')">
+                    <div class="subcategory-icon">🧀</div>
+                    <div data-translate="parmesano">Parmesano</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'pecorino')">
+                    <div class="subcategory-icon">🧀</div>
+                    <div data-translate="pecorino">Pecorino Romano</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'gouda')">
+                    <div class="subcategory-icon">🧀</div>
+                    <div data-translate="gouda">Gouda</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'azul')">
+                    <div class="subcategory-icon">🧀</div>
+                    <div data-translate="azul">Queso Azul</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'ricotta')">
+                    <div class="subcategory-icon">🧀</div>
+                    <div data-translate="ricotta">Ricotta</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'mascarpone')">
+                    <div class="subcategory-icon">🧀</div>
+                    <div data-translate="mascarpone">Mascarpone</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('lacteos', 'all')">
+                    <div class="subcategory-icon">📋</div>
+                    <div data-translate="viewAll">Ver Todos</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-container" id="wineCategory">
+            <button class="category-btn">🍷 <span data-translate="wine">Vinos</span></button>
+            <div class="category-dropdown">
+                <div class="subcategory-item" onclick="selectSubcategory('vinos', 'tinto')">
+                    <div class="subcategory-icon">🍷</div>
+                    <div data-translate="redWine">Vino Tinto</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('vinos', 'blanco')">
+                    <div class="subcategory-icon">🍷</div>
+                    <div data-translate="whiteWine">Vino Blanco</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('vinos', 'rosado')">
+                    <div class="subcategory-icon">🍷</div>
+                    <div data-translate="rosado">Vino Rosado</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('vinos', 'espumoso')">
+                    <div class="subcategory-icon">🍾</div>
+                    <div data-translate="sparklingWine">Vino Espumoso</div>
+                </div>
+                <div class="subcategory-item" onclick="selectSubcategory('vinos', 'all')">
+                    <div class="subcategory-icon">📋</div>
+                    <div data-translate="viewAll">Ver Todos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="products-section">
+            <div class="filter-bar">
+                <h2 id="categoryTitle" data-translate="premiumCoffee">Café Premium</h2>
+                <select class="filter-select" id="filterSelect" onchange="applyFilter()">
+                    <option value="random" data-translate="random">Aleatorio</option>
+                    <option value="az" data-translate="az">A-Z</option>
+                    <option value="za" data-translate="za">Z-A</option>
+                    <option value="price-low" data-translate="priceLow">Precio: Menor a Mayor</option>
+                    <option value="price-high" data-translate="priceHigh">Precio: Mayor a Menor</option>
+                </select>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <div class="sidebar" id="sidebar">
+            <h2 data-translate="featuredBrands">Marcas Destacadas</h2>
+            <div class="sidebar-content show" id="sidebarContent"></div>
+        </div>
+    </div>
+
+    <div class="product-detail-modal" id="productDetailModal">
+        <div class="product-detail-content">
+            <button class="close-detail" onclick="closeProductDetail()">✕</button>
+            
+            <div class="product-detail-left">
+                <div class="product-detail-image" id="detailImage"></div>
+            </div>
+            
+            <div class="product-detail-right">
+                <div class="detail-header">
+                    <div class="detail-brand-badge" id="detailBrand">JXO</div>
+                    <h2 class="detail-title" id="detailTitle">Nombre del Producto</h2>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-title" data-translate="description">Descripción</div>
+                    <p class="detail-description" id="detailDescription"></p>
+                </div>
+                
+                <div class="detail-info-grid">
+                    <div class="detail-info-card">
+                        <div class="detail-info-label" data-translate="price">Precio</div>
+                        <div class="detail-info-value price" id="detailPrice">$0.00</div>
+                    </div>
+                    <div class="detail-info-card">
+                        <div class="detail-info-label" data-translate="stock">Stock</div>
+                        <div class="detail-info-value stock" id="detailStock">0</div>
+                    </div>
+                    <div class="detail-info-card">
+                        <div class="detail-info-label" data-translate="brand">Marca</div>
+                        <div class="detail-info-value" id="detailBrandText">JXO</div>
+                    </div>
+                </div>
+
+                <div class="add-to-cart-section">
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                        <input type="number" id="quantityInput" class="quantity-input" value="1" min="1" onchange="validateQuantity()">
+                        <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart()" data-translate="addToCart">Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content large">
+            <h2 data-translate="shoppingCart">Carrito de Compras</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="cart-summary-row">
+                    <span data-translate="subtotal">Subtotal:</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-summary-row cart-summary-total">
+                    <span data-translate="total">Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-secondary" onclick="closeCart()" data-translate="continueShopping">Seguir Comprando</button>
+                <button class="modal-btn btn-primary" onclick="proceedToCheckout()" data-translate="checkout" id="checkoutBtn" disabled>Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <h2 data-translate="paymentInfo">Información de Pago</h2>
+            
+            <div class="saved-cards-section" id="savedCardsSection" style="display: none;">
+                <h3 style="margin-bottom: 15px; color: #FF6B35;" data-translate="savedCards">Tarjetas Guardadas</h3>
+                <div id="savedCardsList"></div>
+                <button class="add-new-card-btn" onclick="showNewCardForm()" data-translate="addNewCard">Agregar Nueva Tarjeta</button>
+            </div>
+            
+            <div id="newCardForm">
+                <div class="form-group">
+                    <label data-translate="cardName">Nombre en la Tarjeta</label>
+                    <input type="text" id="cardName" placeholder="Josué Andrés">
+                    <div class="error-message" id="cardNameError" data-translate="requiredField">Campo requerido</div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="cardNumber">Número de Tarjeta</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    <div class="error-message" id="cardNumberError" data-translate="requiredField">Campo requerido</div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="cardExpiry">Fecha de Expiración</label>
+                    <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                    <div class="error-message" id="cardExpiryError" data-translate="requiredField">Campo requerido</div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="cardCVV">CVV</label>
+                    <input type="text" id="cardCVV" placeholder="123" maxlength="3">
+                    <div class="error-message" id="cardCVVError" data-translate="requiredField">Campo requerido</div>
+                </div>
+                
+                <div class="save-card-checkbox" id="saveCardOption" style="display: none;">
+                    <input type="checkbox" id="saveCardCheckbox">
+                    <label for="saveCardCheckbox" data-translate="saveCard">Guardar esta tarjeta para futuras compras</label>
+                </div>
+            </div>
+
+            <div id="captchaContainer" style="display: none;"></div>
+
+            <div class="modal-buttons">
+                <button class="modal-btn btn-secondary" onclick="closeCheckout()" data-translate="cancel">Cancelar</button>
+                <button class="modal-btn btn-primary" onclick="validatePayment()" data-translate="continue" id="continuePaymentBtn">Continuar</button>
+                <button class="modal-btn btn-primary" onclick="completePurchase()" data-translate="completePurchase" id="completePurchaseBtn" style="display: none;">Completar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div id="loginForm">
+                <h2 data-translate="loginTitle">Iniciar Sesión</h2>
+                <div class="form-group">
+                    <label data-translate="email">Correo Electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="tu@email.com">
+                    <div class="error-message" id="loginEmailError">Ingresa un correo válido</div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="password">Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                    <div class="error-message" id="loginPasswordError">Ingresa tu contraseña</div>
+                </div>
+                <div class="error-message" id="loginError" style="display: block; margin-bottom: 10px;">Credenciales incorrectas</div>
+                <div class="modal-buttons">
+                    <button class="modal-btn btn-secondary" onclick="closeModal()" data-translate="cancel">Cancelar</button>
+                    <button class="modal-btn btn-primary" onclick="login()" data-translate="enter">Ingresar</button>
+                </div>
+                <div class="forgot-password-link">
+                    <a onclick="showForgotPassword()" data-translate="forgotPassword">¿Olvidaste tu contraseña?</a>
+                </div>
+                <div class="toggle-auth" onclick="toggleAuthForm()">
+                    <span data-translate="noAccount">¿No tienes cuenta?</span> <strong data-translate="register">Regístrate</strong>
+                </div>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <h2 data-translate="registerTitle">Crear Cuenta</h2>
+                <div class="form-group">
+                    <label data-translate="fullName">Nombre Completo</label>
+                    <input type="text" id="registerName" placeholder="Josué Andrés">
+                    <div class="error-message" id="registerNameError">Ingresa tu nombre</div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="email">Correo Electrónico</label>
+                    <input type="email" id="registerEmail" placeholder="@email.com">
+                    <div class="error-message" id="registerEmailError">Ingresa un correo válido</div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="password">Contraseña</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••">
+                    <div class="error-message" id="registerPasswordError">La contraseña debe tener al menos 6 caracteres</div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn btn-secondary" onclick="closeModal()" data-translate="cancel">Cancelar</button>
+                    <button class="modal-btn btn-primary" onclick="register()" data-translate="registerBtn">Registrarse</button>
+                </div>
+                <div class="toggle-auth" onclick="toggleAuthForm()">
+                    <span data-translate="hasAccount">¿Ya tienes cuenta?</span> <strong data-translate="loginBtn">Inicia Sesión</strong>
+                </div>
+            </div>
+
+            <div id="forgotPasswordForm" style="display: none;">
+                <h2 data-translate="recoverPassword">Recuperar Contraseña</h2>
+                <div class="form-group">
+                    <label data-translate="email">Correo Electrónico</label>
+                    <input type="email" id="forgotEmail" placeholder="tu@email.com">
+                    <div class="error-message" id="forgotEmailError">Ingresa un correo válido</div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn btn-secondary" onclick="backToLogin()" data-translate="back">Volver</button>
+                    <button class="modal-btn btn-primary" onclick="recoverPassword()" data-translate="send">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== CONFIGURACIÓN GLOBAL ==========
+        const translations = {
+            es: {
+                loading: 'Cargando producto...',siteName: 'JXorganización', login: 'Iniciar Sesión', 
+                logout: 'Salir', coffee: 'Café', dairy: 'Lácteos', wine: 'Vinos',
+                cappuccino: 'Cappuccino', espresso: 'Espresso', macchiato: 'Macchiato',
+                latte: 'Café Latte', clasico: 'Café Clásico',
+                mozzarella: 'Mozzarella', parmesano: 'Parmesano', pecorino: 'Pecorino Romano',
+                gouda: 'Gouda', azul: 'Queso Azul', ricotta: 'Ricotta', mascarpone: 'Mascarpone',
+                redWine: 'Vino Tinto', whiteWine: 'Vino Blanco', rosado: 'Vino Rosado',
+                sparklingWine: 'Vino Espumoso', viewAll: 'Ver Todos',
+                premiumCoffee: 'Café Premium', selectDairy: 'Lácteos Selectos',
+                exclusiveWines: 'Vinos Exclusivos', featuredBrands: 'Marcas Destacadas',
+                random: 'Aleatorio', az: 'A-Z', za: 'Z-A',
+                priceLow: 'Precio: Menor a Mayor', priceHigh: 'Precio: Mayor a Menor',
+                loginTitle: 'Iniciar Sesión', registerTitle: 'Crear Cuenta',
+                email: 'Correo Electrónico', password: 'Contraseña', fullName: 'Nombre Completo',
+                cancel: 'Cancelar', enter: 'Ingresar', register: 'Regístrate',
+                registerBtn: 'Registrarse', noAccount: '¿No tienes cuenta?',
+                hasAccount: '¿Ya tienes cuenta?', loginBtn: 'Inicia Sesión',
+                forgotPassword: '¿Olvidaste tu contraseña?', recoverPassword: 'Recuperar Contraseña',
+                back: 'Volver', send: 'Enviar',
+                loginSuccess: '¡Bienvenido de nuevo!', loginSuccessMsg: 'Has iniciado sesión correctamente.',
+                registerSuccess: '¡Cuenta creada!', registerSuccessMsg: 'Tu cuenta ha sido creada exitosamente.',
+                recoverySuccess: 'Correo enviado', recoverySuccessMsg: 'Te hemos enviado un correo con instrucciones para recuperar tu contraseña.',
+                noStock: 'Sin stock', noStockMsg: 'Lo sentimos, este producto no tiene existencias disponibles.',
+                stock: 'Stock', description: 'Descripción', price: 'Precio', brand: 'Marca',
+                addToCart: 'Agregar al Carrito', shoppingCart: 'Carrito de Compras',
+                subtotal: 'Subtotal:', total: 'Total:', continueShopping: 'Seguir Comprando',
+                checkout: 'Proceder al Pago', paymentInfo: 'Información de Pago',
+                cardName: 'Nombre en la Tarjeta', cardNumber: 'Número de Tarjeta',
+                cardExpiry: 'Fecha de Expiración', cardCVV: 'CVV', requiredField: 'Campo requerido',
+                continue: 'Continuar', completePurchase: 'Completar Compra',
+                quantity: 'Cantidad', remove: 'Eliminar', emptyCart: 'Tu carrito está vacío',
+                stockExceeded: 'Solo hay', unitsAvailable: 'unidades disponibles',
+                productAdded: 'Producto agregado al carrito',
+                purchaseSuccess: '¡Compra realizada con éxito!', purchaseSuccessMsg: 'Gracias por tu compra. Tu pedido será procesado pronto.',
+                loading: 'Cargando producto...', solveMath: 'Resuelve la operación matemática:',
+                typeCharacters: 'Escribe los caracteres que ves:', incorrectAnswer: 'Respuesta incorrecta',
+                savedCards: 'Tarjetas Guardadas',
+                addNewCard: 'Agregar Nueva Tarjeta',
+                saveCard: 'Guardar esta tarjeta para futuras compras',
+                useThisCard: 'Usar esta tarjeta',
+                deleteCard: 'Eliminar Tarjeta',
+                confirmDelete: '¿Estás seguro de que quieres eliminar esta tarjeta?',
+                visa: 'Visa',
+                mastercard: 'Mastercard',
+                americanExpress: 'American Express',
+                otherCard: 'Otra Tarjeta',
+                cardSaved: 'Tarjeta guardada',
+                cardSavedMsg: 'La tarjeta ha sido guardada para futuras compras',
+                cardDeleted: 'Tarjeta eliminada',
+                cardDeletedMsg: 'La tarjeta ha sido eliminada correctamente',
+                confirmDeleteTitle: 'Confirmar Eliminación',
+                yesDelete: 'Sí, Eliminar',
+                cancelDelete: 'Cancelar'
+            },
+            en: {
+                loading: 'Loading product...', siteName: 'JXorganization', login: 'Login', logout: 'Logout',
+                coffee: 'Coffee', dairy: 'Dairy', wine: 'Wine',
+                cappuccino: 'Cappuccino', espresso: 'Espresso', macchiato: 'Macchiato',
+                latte: 'Café Latte', clasico: 'Classic Coffee',
+                mozzarella: 'Mozzarella', parmesano: 'Parmesan', pecorino: 'Pecorino Romano',
+                gouda: 'Gouda', azul: 'Blue Cheese', ricotta: 'Ricotta', mascarpone: 'Mascarpone',
+                redWine: 'Red Wine', whiteWine: 'White Wine', rosado: 'Rosé Wine',
+                sparklingWine: 'Sparkling Wine', viewAll: 'View All',
+                premiumCoffee: 'Premium Coffee', selectDairy: 'Select Dairy',
+                exclusiveWines: 'Exclusive Wines', featuredBrands: 'Featured Brands',
+                random: 'Random', az: 'A-Z', za: 'Z-A',
+                priceLow: 'Price: Low to High', priceHigh: 'Price: High to Low',
+                loginTitle: 'Login', registerTitle: 'Create Account',
+                email: 'Email', password: 'Password', fullName: 'Full Name',
+                cancel: 'Cancel', enter: 'Enter', register: 'Sign Up',
+                registerBtn: 'Register', noAccount: "Don't have an account?",
+                hasAccount: 'Already have an account?', loginBtn: 'Login',
+                forgotPassword: 'Forgot your password?', recoverPassword: 'Recover Password',
+                back: 'Back', send: 'Send',
+                loginSuccess: 'Welcome back!', loginSuccessMsg: 'You have successfully logged in.',
+                registerSuccess: 'Account created!', registerSuccessMsg: 'Your account has been created successfully.',
+                recoverySuccess: 'Email sent', recoverySuccessMsg: 'We have sent you an email with instructions to recover your password.',
+                noStock: 'Out of stock', noStockMsg: 'Sorry, this product has no stock available.',
+                stock: 'Stock', description: 'Description', price: 'Price', brand: 'Brand',
+                addToCart: 'Add to Cart', shoppingCart: 'Shopping Cart',
+                subtotal: 'Subtotal:', total: 'Total:', continueShopping: 'Continue Shopping',
+                checkout: 'Checkout', paymentInfo: 'Payment Information',
+                cardName: 'Cardholder Name', cardNumber: 'Card Number',
+                cardExpiry: 'Expiration Date', cardCVV: 'CVV', requiredField: 'Required field',
+                continue: 'Continue', completePurchase: 'Complete Purchase',
+                quantity: 'Quantity', remove: 'Remove', emptyCart: 'Your cart is empty',
+                stockExceeded: 'Only', unitsAvailable: 'units available',
+                productAdded: 'Product added to cart',
+                purchaseSuccess: 'Purchase successful!', purchaseSuccessMsg: 'Thank you for your purchase. Your order will be processed soon.',
+                loading: 'Loading product...', solveMath: 'Solve the math problem:',
+                typeCharacters: 'Type the characters you see:', incorrectAnswer: 'Incorrect answer',
+                savedCards: 'Saved Cards',
+                addNewCard: 'Add New Card',
+                saveCard: 'Save this card for future purchases',
+                useThisCard: 'Use this card',
+                deleteCard: 'Delete Card',
+                confirmDelete: 'Are you sure you want to delete this card?',
+                visa: 'Visa',
+                mastercard: 'Mastercard',
+                americanExpress: 'American Express',
+                otherCard: 'Other Card',
+                cardSaved: 'Card saved',
+                cardSavedMsg: 'The card has been saved for future purchases',
+                cardDeleted: 'Card deleted',
+                cardDeletedMsg: 'The card has been deleted successfully',
+                confirmDeleteTitle: 'Confirm Deletion',
+                yesDelete: 'Yes, Delete',
+                cancelDelete: 'Cancel'
+            },
+            it: {
+                loading: 'Caricamento prodotto...',siteName: 'JXorganizzazione', login: 'Accedi', logout: 'Esci',
+                coffee: 'Caffè', dairy: 'Latticini', wine: 'Vino',
+                cappuccino: 'Cappuccino', espresso: 'Espresso', macchiato: 'Macchiato',
+                latte: 'Caffè Latte', clasico: 'Caffè Classico',
+                mozzarella: 'Mozzarella', parmesano: 'Parmigiano', pecorino: 'Pecorino Romano',
+                gouda: 'Gouda', azul: 'Formaggio Blu', ricotta: 'Ricotta', mascarpone: 'Mascarpone',
+                redWine: 'Vino Rosso', whiteWine: 'Vino Bianco', rosado: 'Vino Rosato',
+                sparklingWine: 'Vino Spumante', viewAll: 'Vedi Tutto',
+                premiumCoffee: 'Caffè Premium', selectDairy: 'Latticini Selezionati',
+                exclusiveWines: 'Vini Esclusivi', featuredBrands: 'Marche In Primo Piano',
+                random: 'Casuale', az: 'A-Z', za: 'Z-A',
+                priceLow: 'Prezzo: Dal Più Basso', priceHigh: 'Prezzo: Dal Più Alto',
+                loginTitle: 'Accedi', registerTitle: 'Crea Account',
+                email: 'Email', password: 'Password', fullName: 'Nome Completo',
+                cancel: 'Annulla', enter: 'Entra', register: 'Registrati',
+                registerBtn: 'Registrati', noAccount: 'Non hai un account?',
+                hasAccount: 'Hai già un account?', loginBtn: 'Accedi',
+                forgotPassword: 'Hai dimenticato la password?', recoverPassword: 'Recupera Password',
+                back: 'Indietro', send: 'Invia',
+                loginSuccess: 'Bentornato!', loginSuccessMsg: 'Hai effettuato l\'accesso con successo.',
+                registerSuccess: 'Account creato!', registerSuccessMsg: 'Il tuo account è stato creato con successo.',
+                recoverySuccess: 'Email inviata', recoverySuccessMsg: 'Ti abbiamo inviato un\'email con le istruzioni per recuperare la tua password.',
+                noStock: 'Esaurito', noStockMsg: 'Spiacenti, questo prodotto non ha scorte disponibili.',
+                stock: 'Disponibilità', description: 'Descrizione', price: 'Prezzo', brand: 'Marca',
+                addToCart: 'Aggiungi al Carrello', shoppingCart: 'Carrello',
+                subtotal: 'Subtotale:', total: 'Totale:', continueShopping: 'Continua gli Acquisti',
+                checkout: 'Procedi al Pagamento', paymentInfo: 'Informazioni di Pagamento',
+                cardName: 'Nome sulla Carta', cardNumber: 'Numero di Carta',
+                cardExpiry: 'Data di Scadenza', cardCVV: 'CVV', requiredField: 'Campo obbligatorio',
+                continue: 'Continua', completePurchase: 'Completa Acquisto',
+                quantity: 'Quantità', remove: 'Rimuovi', emptyCart: 'Il tuo carrello è vuoto',
+                stockExceeded: 'Solo', unitsAvailable: 'unità disponibili',
+                productAdded: 'Prodotto aggiunto al carrello',
+                purchaseSuccess: 'Acquisto riuscito!', purchaseSuccessMsg: 'Grazie per il tuo acquisto. Il tuo ordine sarà elaborato presto.',
+                loading: 'Caricamento prodotto...', solveMath: 'Risolvi il problema matematico:',
+                typeCharacters: 'Digita i caratteri che vedi:', incorrectAnswer: 'Risposta errata',
+                savedCards: 'Carte Salvate',
+                addNewCard: 'Aggiungi Nuova Carta',
+                saveCard: 'Salva questa carta per acquisti futuri',
+                useThisCard: 'Usa questa carta',
+                deleteCard: 'Elimina Carta',
+                confirmDelete: 'Sei sicuro di voler eliminare questa carta?',
+                visa: 'Visa',
+                mastercard: 'Mastercard',
+                americanExpress: 'American Express',
+                otherCard: 'Altra Carta',
+                cardSaved: 'Carta salvata',
+                cardSavedMsg: 'La carta è stata salvata per acquisti futuri',
+                cardDeleted: 'Carta eliminata',
+                cardDeletedMsg: 'La carta è stata eliminata correttamente',
+                confirmDeleteTitle: 'Conferma Eliminazione',
+                yesDelete: 'Sì, Elimina',
+                cancelDelete: 'Annulla'
+            }
+        };
+
+        // ========== DATOS DE PRODUCTOS ==========
+        const products = {
+            cafe: {
+                cappuccino: [
+                    { name: 'Cappuccino Italiano Molido', price: 29.99, brand: 'JXO', stock: 945, image: 'capuccino.png', emoji: '☕' },
+                    { name: 'Cappuccino Vainilla Molido', price: 20.50, brand: 'ZamBros', stock: 806, image: 'capuccinovainilla.png', emoji: '☕' }
+                ],
+                espresso: [
+                    { name: 'Espresso Doble Molido', price: 30.99, brand: 'JXO', stock: 125, image: 'espressodoble.png', emoji: '☕' },
+                    { name: 'Espresso Intenso Molido', price: 31.50, brand: 'ZamBros', stock: 127, image: 'espressointenso.png', emoji: '☕' }
+                ],
+                macchiato: [
+                    { name: 'Macchiato Caramelo Molido', price: 20.75, brand: 'JXO', stock: 154, image: 'machiatocaramelo.png', emoji: '☕' },
+                    { name: 'Macchiato Tradicional Molido', price: 30.99, brand: 'ZamBros', stock: 111, image: 'machiato.png', emoji: '☕' }
+                ],
+                latte: [
+                    { name: 'Café Latte Premium Molido', price: 20.25, brand: 'JXO', stock: 856, image: 'lattepremium.png', emoji: '☕' },
+                    { name: 'Café Latte Avellana Molido', price: 23.00, brand: 'ZamBros', stock: 165, image: 'cafelatteavellana.png', emoji: '☕' }
+                ],
+                clasico: [
+                    { name: 'Café Clásico Americano Molido', price: 20.99, brand: 'JXO', stock: 353, image: 'americano.png', emoji: '☕' },
+                    { name: 'Café Clásico Molido', price: 20.50, brand: 'ZamBros', stock: 400, image: 'cafeartesanal.png', emoji: '☕' }
+                ]
+            },
+            lacteos: {
+                mozzarella: [
+                    { name: 'Mozzarella Fresca', price: 40.99, brand: 'JXO', stock: 958, image: 'mozarela.png', emoji: '🧀' }
+                ],
+                parmesano: [
+                    { name: 'Parmesano Reggiano', price: 20.50, brand: 'ZamBros', stock: 658, image: 'parmesano.png', emoji: '🧀' }
+                ],
+                pecorino: [
+                    { name: 'Pecorino Romano', price: 30.99, brand: 'JXO', stock: 900, image: 'pecorinoromano.png', emoji: '🧀' }
+                ],
+                gouda: [
+                    { name: 'Gouda Añejo', price: 50.75, brand: 'ZamBros', stock: 452, image: 'gouda.png', emoji: '🧀' }
+                ],
+                azul: [
+                    { name: 'Queso Azul Gourmet', price: 100.50, brand: 'JXO', stock: 225, image: 'quesoazul.png', emoji: '🧀' }
+                ],
+                ricotta: [
+                    { name: 'Ricotta Italiana', price: 40.99, brand: 'ZamBros', stock: 953, image: 'riccota.png', emoji: '🧀' }
+                ],
+                mascarpone: [
+                    { name: 'Mascarpone Cremoso', price: 35.25, brand: 'JXO', stock: 652, image: 'mascarpone.png', emoji: '🧀' }
+                ]
+            },
+            vinos: {
+                tinto: [
+                    { name: 'Vino Tinto Reserva', price: 200.00, brand: 'JXO', stock: 1652, image: 'vinotinto.png', emoji: '🍷' }
+                ],
+                blanco: [
+                    { name: 'Vino Blanco Seco', price: 400.00, brand: 'ZamBros', stock: 2000, image: 'vinoblanco.png', emoji: '🍷' }
+                ],
+                rosado: [
+                    { name: 'Vino Rosado Premium', price: 300.00, brand: 'JXO', stock: 1896, image: 'vinorosado.png', emoji: '🍷' }
+                ],
+                espumoso: [
+                    { name: 'Vino Espumoso Brut', price: 550.99, brand: 'ZamBros', stock: 1256, image: 'vinoespumoso.png', emoji: '🍾' }
+                ]
+            }
+        };
+
+        const productDescriptions = {
+            es: {
+                cafe: {
+                    cappuccino: 'Delicioso cappuccino molido con granos seleccionados, listo para preparar con espuma cremosa y un toque de canela. Elaborado con granos de origen italiano.',
+                    espresso: 'Café espresso molido intenso y aromático, perfecto para los amantes del café fuerte. Cada taza es una experiencia única con granos premium.',
+                    macchiato: 'Café molido especial para macchiato, con equilibrio perfecto entre intensidad y suavidad. Ideal para preparar con un toque de leche espumada.',
+                    latte: 'Café latte molido suave y cremoso, ideal para disfrutar en cualquier momento del día. Mezcla perfecta de granos aromáticos.',
+                    clasico: 'Café clásico molido de alta calidad con notas equilibradas y sabor tradicional. Perfecto para tu cafetera de todos los días.'
+                },
+                lacteos: {
+                    mozzarella: 'Queso mozzarella fresco y suave, ideal para pizzas y ensaladas. Producto artesanal de máxima calidad.',
+                    parmesano: 'Queso parmesano madurado, con sabor intenso y textura granulada. Perfecto para pastas y risottos.',
+                    pecorino: 'Queso Pecorino Romano, elaborado con leche de oveja. Sabor fuerte y distintivo.',
+                    gouda: 'Queso Gouda añejo con textura cremosa y sabor ligeramente dulce. Excelente para tablas de quesos.',
+                    azul: 'Queso azul gourmet con vetas características y sabor potente. Para paladares exigentes.',
+                    ricotta: 'Ricotta italiana cremosa y ligera, perfecta para postres y preparaciones saladas.',
+                    mascarpone: 'Mascarpone cremoso de textura suave, ingrediente esencial para tiramisú y postres.'
+                },
+                vinos: {
+                    tinto: 'Vino tinto reserva de cuerpo completo, con notas de frutas maduras y taninos equilibrados. Añejado en barricas de roble.',
+                    blanco: 'Vino blanco seco con aroma floral y sabor refrescante. Ideal para mariscos y pescados.',
+                    rosado: 'Vino rosado premium con color brillante y sabor afrutado. Perfecto para ocasiones especiales.',
+                    espumoso: 'Vino espumoso brut nature con burbujas finas y persistentes. Elegante y sofisticado.'
+                }
+            },
+            en: {
+                cafe: {
+                    cappuccino: 'Delicious ground cappuccino with selected beans, ready to prepare with creamy foam and a touch of cinnamon. Made with Italian origin beans.',
+                    espresso: 'Intense and aromatic ground espresso coffee, perfect for strong coffee lovers. Each cup is a unique experience with premium beans.',
+                    macchiato: 'Special ground coffee for macchiato, with perfect balance between intensity and smoothness. Ideal for preparing with a touch of foamed milk.',
+                    latte: 'Smooth and creamy ground latte coffee, ideal for enjoying at any time of day. Perfect blend of aromatic beans.',
+                    clasico: 'High quality classic ground coffee with balanced notes and traditional flavor. Perfect for your everyday coffee maker.'
+                },
+                lacteos: {
+                    mozzarella: 'Fresh and soft mozzarella cheese, ideal for pizzas and salads. Artisanal product of maximum quality.',
+                    parmesano: 'Aged parmesan cheese with intense flavor and granular texture. Perfect for pasta and risottos.',
+                    pecorino: 'Pecorino Romano DOP cheese, made with sheep milk. Strong and distinctive flavor.',
+                    gouda: 'Aged Gouda cheese with creamy texture and slightly sweet flavor. Excellent for cheese boards.',
+                    azul: 'Gourmet blue cheese with characteristic veins and powerful flavor. For demanding palates.',
+                    ricotta: 'Creamy and light Italian ricotta, perfect for desserts and savory preparations.',
+                    mascarpone: 'Creamy mascarpone with smooth texture, essential ingredient for tiramisu and desserts.'
+                },
+                vinos: {
+                    tinto: 'Full-bodied red wine reserve with notes of ripe fruits and balanced tannins. Aged in oak barrels.',
+                    blanco: 'Dry white wine with floral aroma and refreshing flavor. Ideal for seafood and fish.',
+                    rosado: 'Premium rosé wine with bright color and fruity flavor. Perfect for special occasions.',
+                    espumoso: 'Brut nature sparkling wine with fine and persistent bubbles. Elegant and sophisticated.'
+                }
+            },
+            it: {
+                cafe: {
+                    cappuccino: 'Delizioso cappuccino macinato con chicchi selezionati, pronto per preparare con schiuma cremosa e un tocco di cannella. Fatto con chicchi di origine italiana.',
+                    espresso: 'Caffè espresso macinato intenso e aromatico, perfetto per gli amanti del caffè forte. Ogni tazza è un\'esperienza unica con chicchi premium.',
+                    macchiato: 'Caffè macinato speciale per macchiato, con equilibrio perfetto tra intensità e morbidezza. Ideale per preparare con un tocco di latte schiumato.',
+                    latte: 'Caffè latte macinato morbido e cremoso, ideale per gustare in qualsiasi momento della giornata. Miscela perfetta di chicchi aromatici.',
+                    clasico: 'Caffè classico macinato di alta qualità con note equilibrate e sapore tradizionale. Perfetto per la tua macchinetta da caffè di tutti i giorni.'
+                },
+                lacteos: {
+                    mozzarella: 'Mozzarella fresca e morbida, ideale per pizze e insalate. Prodotto artigianale di massima qualità.',
+                    parmesano: 'Parmigiano stagionato con sapore intenso e consistenza granulosa. Perfetto per pasta e risotti.',
+                    pecorino: 'Pecorino Romano, fatto con latte di pecora. Sapore forte e distintivo.',
+                    gouda: 'Gouda stagionato con consistenza cremosa e sapore leggermente dolce. Eccellente per taglieri di formaggi.',
+                    azul: 'Formaggio blu gourmet con venature caratteristiche e sapore potente. Per palati esigenti.',
+                    ricotta: 'Ricotta italiana cremosa e leggera, perfetta per dolci e preparazioni salate.',
+                    mascarpone: 'Mascarpone cremoso con consistenza morbida, ingrediente essenziale per tiramisù e dolci.'
+                },
+                vinos: {
+                    tinto: 'Vino rosso riserva di corpo pieno con note di frutti maturi e tannini equilibrati. Invecchiato in botti di rovere.',
+                    blanco: 'Vino bianco secco con aroma floreale e sapore rinfrescante. Ideale per frutti di mare e pesce.',
+                    rosado: 'Vino rosato premium con colore brillante e sapore fruttato. Perfetto per occasioni speciali.',
+                    espumoso: 'Vino spumante brut nature con bollicine fini e persistenti. Elegante e sofisticato.'
+                }
+            }
+        };
+
+        const brands = [
+            { name: 'JXO', logo: 'JXO', image: 'JXO.png'},
+            { name: 'ZamBros', logo: 'ZB', image: 'ZamBros.jpg'}
+        ];
+
+        // ========== VARIABLES GLOBALES ==========
+        let currentCategory = 'cafe';
+        let currentSubcategory = 'all';
+        let currentProducts = [];
+        let allProducts = [];
+        let selectedBrand = null;
+        let users = [];
+        let currentUser = null;
+        let currentLanguage = 'es';
+        let cart = [];
+        let currentProduct = null;
+        let captchaAnswer = null;
+        let currentCaptchaType = null;
+        let savedCards = [];
+        let selectedCard = null;
+        let isNewCard = false;
+        let cardToDelete = null;
+        
+        // Easter egg variables
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+        let easterEggActive = false;
+        let spotifyWidgetActive = false;
+        let audioPlayer = null;
+        let songProgressInterval = null;
+
+        // ========== SISTEMA DE STOCK GLOBAL ==========
+        const STORAGE_KEY = 'jxshop_stock_data';
+        const USERS_KEY = 'jxshop_users';
+        
+        // Sistema mejorado de stock global
+        function syncStockData() {
+            try {
+                const savedStock = localStorage.getItem(STORAGE_KEY);
+                if (savedStock) {
+                    const stockData = JSON.parse(savedStock);
+                    
+                    // Actualizar stock local con datos guardados
+                    for (let cat in products) {
+                        for (let subcat in products[cat]) {
+                            products[cat][subcat].forEach(product => {
+                                const savedProduct = stockData.find(p => p.name === product.name);
+                                if (savedProduct && savedProduct.stock !== undefined) {
+                                    product.stock = savedProduct.stock;
+                                }
+                            });
+                        }
+                    }
+                    console.log('✅ Stock sincronizado desde almacenamiento local');
+                }
+            } catch (error) {
+                console.log('ℹ️ Iniciando con stock por defecto');
+            }
+        }
+
+        function saveStockData() {
+            const stockData = [];
+            for (let cat in products) {
+                for (let subcat in products[cat]) {
+                    products[cat][subcat].forEach(product => {
+                        stockData.push({
+                            name: product.name,
+                            stock: product.stock
+                        });
+                    });
+                }
+            }
+            
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stockData));
+                console.log('💾 Stock guardado en almacenamiento local');
+            } catch (error) {
+                console.error('❌ Error guardando stock:', error);
+            }
+        }
+
+        // ========== SISTEMA DE USUARIOS GLOBAL ==========
+        function loadUsers() {
+            try {
+                const savedUsers = localStorage.getItem(USERS_KEY);
+                if (savedUsers) {
+                    users = JSON.parse(savedUsers);
+                    console.log('👥 Usuarios cargados:', users.length);
+                } else {
+                    users = [];
+                    console.log('👥 No hay usuarios guardados, iniciando con array vacío');
+                }
+            } catch (error) {
+                console.error('❌ Error cargando usuarios:', error);
+                users = [];
+            }
+        }
+
+        function saveUsers() {
+            try {
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+                console.log('💾 Usuarios guardados:', users.length);
+            } catch (error) {
+                console.error('❌ Error guardando usuarios:', error);
+            }
+        }
+
+        // ========== FUNCIONES PRINCIPALES ==========
+        function init() {
+            // Cargar datos
+            loadUsers();
+            syncStockData();
+            
+            // Cargar datos locales del dispositivo
+            currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+            savedCards = JSON.parse(localStorage.getItem('savedCards')) || [];
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // NO mostrar modal de login automáticamente
+            if (currentUser) {
+                showUserInfo();
+            }
+            
+            loadAllProducts();
+            renderProducts();
+            renderBrands();
+            updateCartCount();
+            setupCardInputListeners();
+            setupEasterEgg();
+            setupMobileMenu();
+            
+            // Sincronizar stock cada 5 segundos
+            setInterval(syncStockData, 5000);
+        }
+
+        // ========== MEJORAS PARA MÓVIL ==========
+        function setupMobileMenu() {
+            // Hacer los menús desplegables funcionales en móvil
+            const categoryContainers = document.querySelectorAll('.category-container');
+            
+            categoryContainers.forEach(container => {
+                const button = container.querySelector('.category-btn');
+                
+                button.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 768) {
+                        e.stopPropagation();
+                        // Cerrar otros menús
+                        categoryContainers.forEach(otherContainer => {
+                            if (otherContainer !== container) {
+                                otherContainer.classList.remove('active');
+                            }
+                        });
+                        // Alternar menú actual
+                        container.classList.toggle('active');
+                    }
+                });
+            });
+            
+            // Cerrar menús al hacer clic fuera
+            document.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    categoryContainers.forEach(container => {
+                        container.classList.remove('active');
+                    });
+                }
+            });
+        }
+
+        // ========== EASTER EGG SPOTIFY WIDGET ==========
+        function setupEasterEgg() {
+            const logo = document.getElementById('logoEasterEgg');
+            const audio = document.getElementById('easterEggAudio');
+            
+            audio.volume = 0.1;
+            audioPlayer = audio;
+            
+            logo.addEventListener('click', function() {
+                logoClickCount++;
+                
+                clearTimeout(logoClickTimer);
+                logoClickTimer = setTimeout(() => {
+                    logoClickCount = 0;
+                }, 2000);
+                
+                if (logoClickCount >= 10 && !easterEggActive) {
+                    activateEasterEgg();
+                } else if (logoClickCount >= 10 && easterEggActive) {
+                    deactivateEasterEgg();
+                }
+            });
+        }
+
+        function activateEasterEgg() {
+            easterEggActive = true;
+            spotifyWidgetActive = true;
+            
+            document.getElementById('spotifyWidget').style.display = 'block';
+            audioPlayer.volume = 0.1;
+            audioPlayer.play();
+            startSongProgress();
+            
+            let targetVolume = 0.1;
+            let currentVolume = 0.1;
+            let volumeStep = 0.02;
+            let fadeInterval = setInterval(() => {
+                if (currentVolume < targetVolume && easterEggActive) {
+                    currentVolume += volumeStep;
+                    audioPlayer.volume = Math.min(currentVolume, targetVolume);
+                    updateVolumeLevel(audioPlayer.volume);
+                } else {
+                    clearInterval(fadeInterval);
+                }
+            }, 200);
+            
+            document.getElementById('playPauseBtn').textContent = '⏸';
+        }
+
+        function deactivateEasterEgg() {
+            easterEggActive = false;
+            spotifyWidgetActive = false;
+            
+            document.getElementById('spotifyWidget').style.display = 'none';
+            
+            if (songProgressInterval) {
+                clearInterval(songProgressInterval);
+            }
+            
+            let fadeOutInterval = setInterval(() => {
+                if (audioPlayer.volume > 0.05) {
+                    audioPlayer.volume -= 0.05;
+                    updateVolumeLevel(audioPlayer.volume);
+                } else {
+                    audioPlayer.pause();
+                    audioPlayer.currentTime = 0;
+                    audioPlayer.volume = 0.1;
+                    clearInterval(fadeOutInterval);
+                }
+            }, 100);
+        }
+
+        function closeSpotifyWidget() {
+            deactivateEasterEgg();
+        }
+
+        function togglePlayPause() {
+            const btn = document.getElementById('playPauseBtn');
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                btn.textContent = '⏸';
+                startSongProgress();
+            } else {
+                audioPlayer.pause();
+                btn.textContent = '▶';
+                if (songProgressInterval) {
+                    clearInterval(songProgressInterval);
+                }
+            }
+        }
+
+        function startSongProgress() {
+            if (songProgressInterval) {
+                clearInterval(songProgressInterval);
+            }
+            
+            songProgressInterval = setInterval(() => {
+                if (audioPlayer.duration) {
+                    const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                    document.getElementById('songProgress').style.width = `${progress}%`;
+                    
+                    document.getElementById('currentTime').textContent = formatTime(audioPlayer.currentTime);
+                    document.getElementById('totalTime').textContent = formatTime(audioPlayer.duration);
+                }
+            }, 1000);
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function updateVolumeLevel(volume) {
+            document.getElementById('volumeLevel').style.width = `${volume * 100}%`;
+        }
+
+        // ========== FUNCIONES DE LA TIENDA ==========
+        function loadAllProducts() {
+            currentProducts = [];
+            allProducts = [];
+            
+            Object.values(products[currentCategory]).forEach(subcat => {
+                allProducts = allProducts.concat(subcat);
+            });
+            
+            if (currentSubcategory === 'all') {
+                currentProducts = [...allProducts];
+            } else {
+                currentProducts = [...products[currentCategory][currentSubcategory]];
+            }
+            
+            if (selectedBrand) {
+                currentProducts = currentProducts.filter(p => p.brand === selectedBrand);
+            }
+        }
+
+        function selectSubcategory(category, subcategory) {
+            const sidebarContent = document.getElementById('sidebarContent');
+            
+            sidebarContent.classList.remove('show');
+            
+            setTimeout(() => {
+                currentCategory = category;
+                currentSubcategory = subcategory;
+                selectedBrand = null;
+                
+                loadAllProducts();
+                
+                const titles = {
+                    cafe: translations[currentLanguage].premiumCoffee,
+                    lacteos: translations[currentLanguage].selectDairy,
+                    vinos: translations[currentLanguage].exclusiveWines
+                };
+                document.getElementById('categoryTitle').textContent = titles[category];
+                document.getElementById('filterSelect').value = 'random';
+                
+                renderProducts();
+                renderBrands();
+                
+                setTimeout(() => {
+                    sidebarContent.classList.add('show');
+                }, 50);
+            }, 300);
+        }
+
+        function filterByBrand(brandName) {
+            selectedBrand = selectedBrand === brandName ? null : brandName;
+            
+            document.querySelectorAll('.brand-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (selectedBrand) {
+                event.currentTarget.classList.add('active');
+            }
+            
+            loadAllProducts();
+            renderProducts();
+        }
+
+        function getStockClass(stock) {
+            if (stock === 0) return 'out';
+            if (stock <= 40) return 'low';
+            if (stock <= 80) return 'medium';
+            return 'high';
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            if (currentProducts.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #9aa0a6; font-size: 16px; padding: 30px;">No hay productos de esta marca en esta categoría</p>`;
+                return;
+            }
+            
+            currentProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                card.addEventListener('click', function() {
+                    openProductDetail(product);
+                });
+                
+                const stockText = product.stock === 0 ? translations[currentLanguage].noStock : `${translations[currentLanguage].stock}: ${product.stock}`;
+                
+                card.innerHTML = `
+                    <div class="product-image">
+                        ${product.image ? `<img src="${product.image}" alt="${product.name}" loading="lazy">` : product.emoji}
+                        <div class="product-brand">${product.brand}</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-footer">
+                            <div class="product-price">${product.price.toFixed(2)}</div>
+                            <div class="product-stock ${getStockClass(product.stock)}">
+                                ${stockText}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openProductDetail(product) {
+            currentProduct = product;
+            
+            // Agregar categoría al modal
+            document.getElementById('productDetailModal').setAttribute('data-category', currentCategory);
+            
+            if (product.stock === 0) {
+                showNotification('error', translations[currentLanguage].noStock, translations[currentLanguage].noStockMsg);
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loadingModal').style.display = 'flex';
+            
+            setTimeout(() => {
+                // Ocultar loading después de 1.5 segundos
+                document.getElementById('loadingModal').style.display = 'none';
+                
+                // Configurar los detalles del producto
+                document.getElementById('detailBrand').textContent = product.brand;
+                document.getElementById('detailTitle').textContent = product.name;
+                document.getElementById('detailPrice').textContent = `${product.price.toFixed(2)}`;
+                document.getElementById('detailStock').textContent = product.stock;
+                
+                let stockClass = getStockClass(product.stock);
+                document.getElementById('detailStock').className = `detail-info-value stock ${stockClass}`;
+                document.getElementById('detailBrandText').textContent = product.brand;
+                
+                let productType = currentSubcategory;
+                if (currentSubcategory === 'all') {
+                    for (let type in products[currentCategory]) {
+                        if (products[currentCategory][type].some(p => p.name === product.name)) {
+                            productType = type;
+                            break;
+                        }
+                    }
+                }
+                
+                const description = productDescriptions[currentLanguage][currentCategory]?.[productType] || 'Producto premium de alta calidad seleccionado especialmente para ti.';
+                document.getElementById('detailDescription').textContent = description;
+                
+                const detailImage = document.getElementById('detailImage');
+                if (product.image) {
+                    detailImage.innerHTML = `<img src="${product.image}" alt="${product.name}" loading="lazy">`;
+                } else {
+                    detailImage.innerHTML = product.emoji;
+                }
+                
+                document.getElementById('quantityInput').value = 1;
+                document.getElementById('quantityInput').max = product.stock;
+                
+                const addCartBtn = document.querySelector('.add-cart-btn');
+                if (product.stock === 0) {
+                    addCartBtn.disabled = true;
+                    addCartBtn.textContent = translations[currentLanguage].noStock;
+                } else {
+                    addCartBtn.disabled = false;
+                    addCartBtn.textContent = translations[currentLanguage].addToCart;
+                }
+                
+                // Mostrar el modal de detalles
+                document.getElementById('productDetailModal').style.display = 'flex';
+            }, 1500);
+        }
+
+        function closeProductDetail() {
+            document.getElementById('productDetailModal').style.display = 'none';
+            currentProduct = null;
+        }
+
+        function changeQuantity(delta) {
+            const input = document.getElementById('quantityInput');
+            let value = parseInt(input.value) + delta;
+            if (value < 1) value = 1;
+            if (value > currentProduct.stock) value = currentProduct.stock;
+            input.value = value;
+        }
+
+        function validateQuantity() {
+            const input = document.getElementById('quantityInput');
+            let value = parseInt(input.value);
+            
+            if (isNaN(value) || value < 1) {
+                input.value = 1;
+                return;
+            }
+            
+            if (value > currentProduct.stock) {
+                showNotification('error', translations[currentLanguage].stockExceeded, `${translations[currentLanguage].stockExceeded} ${currentProduct.stock} ${translations[currentLanguage].unitsAvailable}`);
+                input.value = currentProduct.stock;
+            }
+        }
+
+        function addToCart() {
+            if (!currentProduct) return;
+            
+            // Verificar que el usuario esté logueado - SOLO cuando intenta agregar al carrito
+            if (!currentUser) {
+                showNotification('error', 'Inicia Sesión', 'Debes iniciar sesión para agregar productos al carrito');
+                openModal('login');
+                return;
+            }
+            
+            if (currentProduct.stock === 0) {
+                showNotification('error', translations[currentLanguage].noStock, translations[currentLanguage].noStockMsg);
+                return;
+            }
+            
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+            
+            if (quantity > currentProduct.stock) {
+                showNotification('error', translations[currentLanguage].stockExceeded, `${translations[currentLanguage].stockExceeded} ${currentProduct.stock} ${translations[currentLanguage].unitsAvailable}`);
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.name === currentProduct.name);
+            
+            if (existingItem) {
+                const newQuantity = existingItem.quantity + quantity;
+                if (newQuantity > currentProduct.stock) {
+                    showNotification('error', translations[currentLanguage].stockExceeded, `${translations[currentLanguage].stockExceeded} ${currentProduct.stock} ${translations[currentLanguage].unitsAvailable}`);
+                    return;
+                }
+                existingItem.quantity = newQuantity;
+            } else {
+                cart.push({
+                    ...currentProduct,
+                    quantity: quantity
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification('success', '¡Producto agregado!', translations[currentLanguage].productAdded);
+            closeProductDetail();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function openCart() {
+            // Verificar que el usuario esté logueado
+            if (!currentUser) {
+                showNotification('error', 'Inicia Sesión', 'Debes iniciar sesión para ver el carrito');
+                openModal('login');
+                return;
+            }
+            
+            renderCart();
+            document.getElementById('cartModal').style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            const summary = document.getElementById('cartSummary');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align: center; color: #9aa0a6; padding: 30px;">${translations[currentLanguage].emptyCart}</p>`;
+                summary.style.display = 'none';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            container.innerHTML = '';
+            let subtotal = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price.toFixed(2)} c/u</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateCartQuantity(${index}, -1)">-</button>
+                            <span style="margin: 0 15px; font-size: 16px;">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateCartQuantity(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cart-item-total">${itemTotal.toFixed(2)}</div>
+                        <button class="cart-remove-btn" onclick="removeFromCart(${index})">${translations[currentLanguage].remove}</button>
+                    </div>
+                `;
+                container.appendChild(cartItem);
+            });
+            
+            document.getElementById('cartSubtotal').textContent = `${subtotal.toFixed(2)}`;
+            document.getElementById('cartTotal').textContent = `${subtotal.toFixed(2)}`;
+            summary.style.display = 'block';
+            checkoutBtn.disabled = false;
+        }
+
+        function updateCartQuantity(index, delta) {
+            const item = cart[index];
+            const newQuantity = item.quantity + delta;
+            
+            if (newQuantity < 1) return;
+            
+            const product = findProduct(item.name);
+            if (newQuantity > product.stock) {
+                showNotification('error', translations[currentLanguage].stockExceeded, `${translations[currentLanguage].stockExceeded} ${product.stock} ${translations[currentLanguage].unitsAvailable}`);
+                return;
+            }
+            
+            item.quantity = newQuantity;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function findProduct(name) {
+            for (let cat in products) {
+                for (let subcat in products[cat]) {
+                    const found = products[cat][subcat].find(p => p.name === name);
+                    if (found) return found;
+                }
+            }
+            return null;
+        }
+
+        function proceedToCheckout() {
+            // Verificar que el usuario esté logueado
+            if (!currentUser) {
+                showNotification('error', 'Inicia Sesión', 'Debes iniciar sesión para realizar una compra');
+                openModal('login');
+                return;
+            }
+            
+            closeCart();
+            document.getElementById('checkoutModal').style.display = 'flex';
+            
+            if (currentUser && savedCards.length > 0) {
+                showSavedCards();
+            } else {
+                showNewCardForm();
+            }
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+            document.getElementById('captchaContainer').style.display = 'none';
+            document.getElementById('continuePaymentBtn').style.display = 'inline-block';
+            document.getElementById('completePurchaseBtn').style.display = 'none';
+            
+            selectedCard = null;
+            isNewCard = false;
+            
+            document.getElementById('cardName').value = '';
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('cardExpiry').value = '';
+            document.getElementById('cardCVV').value = '';
+            document.querySelectorAll('.error-message').forEach(err => err.style.display = 'none');
+        }
+
+        function validatePayment() {
+            if (selectedCard !== null && !isNewCard) {
+                generateCaptcha();
+                document.getElementById('continuePaymentBtn').style.display = 'none';
+                document.getElementById('completePurchaseBtn').style.display = 'inline-block';
+                return;
+            }
+            
+            const cardName = document.getElementById('cardName').value.trim();
+            const cardNumber = document.getElementById('cardNumber').value.trim();
+            const cardExpiry = document.getElementById('cardExpiry').value.trim();
+            const cardCVV = document.getElementById('cardCVV').value.trim();
+            
+            document.querySelectorAll('.error-message').forEach(err => err.style.display = 'none');
+            
+            let hasError = false;
+            
+            if (!cardName) {
+                document.getElementById('cardNameError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!cardNumber || cardNumber.replace(/\s/g, '').length < 13) {
+                document.getElementById('cardNumberError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!cardExpiry || !/^\d{2}\/\d{2}$/.test(cardExpiry)) {
+                document.getElementById('cardExpiryError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!cardCVV || cardCVV.length < 3) {
+                document.getElementById('cardCVVError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            // Verificar si el checkbox está marcado y si hay usuario logueado
+            const shouldSaveCard = document.getElementById('saveCardCheckbox').checked;
+            
+            if (shouldSaveCard) {
+                if (currentUser) {
+                    // Usuario logueado: guardar tarjeta
+                    saveCard({
+                        name: cardName,
+                        number: cardNumber.replace(/\s/g, ''),
+                        expiry: cardExpiry,
+                        cvv: cardCVV
+                    });
+                } else {
+                    // Usuario no logueado: mostrar mensaje
+                    showNotification('info', '⚠️ Inicia Sesión', 'Debes iniciar sesión para guardar tu tarjeta para futuras compras.');
+                }
+            }
+            
+            generateCaptcha();
+            document.getElementById('continuePaymentBtn').style.display = 'none';
+            document.getElementById('completePurchaseBtn').style.display = 'inline-block';
+        }
+
+        function generateCaptcha() {
+            const types = ['math', 'text'];
+            currentCaptchaType = types[Math.floor(Math.random() * types.length)];
+            
+            const container = document.getElementById('captchaContainer');
+            container.style.display = 'block';
+            container.innerHTML = '';
+
+            if (currentCaptchaType === 'math') {
+                const num1 = Math.floor(Math.random() * 20) + 1;
+                const num2 = Math.floor(Math.random() * 20) + 1;
+                const operations = ['+', '-'];
+                const operation = operations[Math.floor(Math.random() * operations.length)];
+                
+                captchaAnswer = operation === '+' ? num1 + num2 : num1 - num2;
+                
+                container.innerHTML = `
+                    <div class="captcha-container">
+                        <div class="captcha-title">${translations[currentLanguage].solveMath}</div>
+                        <div id="mathCaptcha">${num1} ${operation} ${num2} = ?</div>
+                        <input type="text" id="captchaInput" placeholder="${translations[currentLanguage].continue.toLowerCase()}..." style="margin-top: 15px; width: 100%; padding: 10px; background-color: #202124; border: 1px solid #5f6368; border-radius: 5px; color: #e8eaed;">
+                        <div class="error-message" id="captchaError">${translations[currentLanguage].incorrectAnswer}</div>
+                    </div>
+                `;
+            } else {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let text = '';
+                for (let i = 0; i < 6; i++) {
+                    text += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                captchaAnswer = text;
+                
+                container.innerHTML = `
+                    <div class="captcha-container">
+                        <div class="captcha-title">${translations[currentLanguage].typeCharacters}</div>
+                        <div id="textCaptcha">${text}</div>
+                        <input type="text" id="captchaInput" placeholder="${translations[currentLanguage].continue.toLowerCase()}..." style="margin-top: 15px; width: 100%; padding: 10px; background-color: #202124; border: 1px solid #5f6368; border-radius: 5px; color: #e8eaed;">
+                        <div class="error-message" id="captchaError">${translations[currentLanguage].incorrectAnswer}</div>
+                    </div>
+                `;
+            }
+        }
+
+        async function completePurchase() {
+            const captchaInput = document.getElementById('captchaInput').value.trim();
+            const captchaError = document.getElementById('captchaError');
+            
+            captchaError.style.display = 'none';
+            
+            let isCorrect = false;
+            if (currentCaptchaType === 'math') {
+                isCorrect = parseInt(captchaInput) === captchaAnswer;
+            } else {
+                isCorrect = captchaInput.toUpperCase() === captchaAnswer;
+            }
+            
+            if (!isCorrect) {
+                captchaError.style.display = 'block';
+                return;
+            }
+            
+            console.log('🛒 Iniciando proceso de compra...');
+            
+            // Actualizar stock
+            cart.forEach(item => {
+                const product = findProduct(item.name);
+                if (product) {
+                    console.log(`📉 Reduciendo stock de ${product.name}: ${product.stock} - ${item.quantity}`);
+                    product.stock -= item.quantity;
+                    if (product.stock < 0) product.stock = 0;
+                    console.log(`📈 Nuevo stock: ${product.stock}`);
+                }
+            });
+            
+            // Guardar stock actualizado
+            saveStockData();
+            
+            // Limpiar carrito
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            closeCheckout();
+            
+            showNotification('success', translations[currentLanguage].purchaseSuccess, translations[currentLanguage].purchaseSuccessMsg);
+            
+            // Actualizar vista
+            renderProducts();
+            
+            console.log('🎉 Compra completada exitosamente');
+        }
+
+        function renderBrands() {
+            const container = document.getElementById('sidebarContent');
+            container.innerHTML = '';
+            
+            const availableBrands = [...new Set(allProducts.map(p => p.brand))];
+            const brandsToShow = brands.filter(b => availableBrands.includes(b.name));
+            const finalBrands = brandsToShow.length > 0 ? brandsToShow : brands;
+            
+            finalBrands.forEach(brand => {
+                const item = document.createElement('div');
+                item.className = 'brand-item';
+                if (selectedBrand === brand.name) {
+                    item.classList.add('active');
+                }
+                item.onclick = () => filterByBrand(brand.name);
+                item.innerHTML = `
+                    <div class="brand-logo">
+                        ${brand.image ? `<img src="${brand.image}" alt="${brand.name}" loading="lazy">` : brand.logo}
+                    </div>
+                    <div>${brand.name}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function applyFilter() {
+            const filter = document.getElementById('filterSelect').value;
+            
+            switch(filter) {
+                case 'az':
+                    currentProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'za':
+                    currentProducts.sort((a, b) => b.name.localeCompare(a.name));
+                    break;
+                case 'price-low':
+                    currentProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    currentProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'random':
+                    loadAllProducts();
+                    for (let i = currentProducts.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [currentProducts[i], currentProducts[j]] = [currentProducts[j], currentProducts[i]];
+                    }
+                    break;
+            }
+            
+            renderProducts();
+        }
+
+        // ========== FUNCIONES DE TARJETAS ==========
+        function showSavedCards() {
+            document.getElementById('savedCardsSection').style.display = 'block';
+            document.getElementById('newCardForm').style.display = 'none';
+            document.getElementById('saveCardOption').style.display = 'none';
+            
+            const savedCardsList = document.getElementById('savedCardsList');
+            savedCardsList.innerHTML = '';
+            
+            savedCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'saved-card';
+                if (selectedCard === index) {
+                    cardElement.classList.add('active');
+                }
+                
+                cardElement.onclick = (e) => {
+                    if (!e.target.classList.contains('delete-card-btn')) {
+                        selectCard(index);
+                    }
+                };
+                
+                let cardType = translations[currentLanguage].otherCard;
+                const firstDigit = card.number.charAt(0);
+                if (firstDigit === '4') cardType = translations[currentLanguage].visa;
+                else if (firstDigit === '5') cardType = translations[currentLanguage].mastercard;
+                else if (firstDigit === '3') cardType = translations[currentLanguage].americanExpress;
+                
+                cardElement.innerHTML = `
+                    <button class="delete-card-btn" onclick="showConfirmModal(${index})" title="${translations[currentLanguage].deleteCard}">✕</button>
+                    <div class="card-content">
+                        <div class="card-info">
+                            <div>
+                                <div class="card-type">${cardType}</div>
+                                <div class="card-number">•••• ${card.number.slice(-4)}</div>
+                            </div>
+                            <div>${card.expiry}</div>
+                        </div>
+                    </div>
+                `;
+                
+                savedCardsList.appendChild(cardElement);
+            });
+            
+            if (savedCards.length > 0) {
+                selectedCard = 0;
+                document.querySelector('.saved-card').classList.add('active');
+            } else {
+                selectedCard = null;
+                showNewCardForm();
+            }
+        }
+
+        function selectCard(index) {
+            selectedCard = index;
+            document.querySelectorAll('.saved-card').forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        }
+
+        function showNewCardForm() {
+            document.getElementById('savedCardsSection').style.display = 'none';
+            document.getElementById('newCardForm').style.display = 'block';
+            
+            // Mostrar opción para guardar tarjeta SIEMPRE
+            document.getElementById('saveCardOption').style.display = 'flex';
+            
+            // Limpiar formulario
+            document.getElementById('cardName').value = '';
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('cardExpiry').value = '';
+            document.getElementById('cardCVV').value = '';
+            
+            // Marcar el checkbox por defecto si está logueado
+            if (currentUser) {
+                document.getElementById('saveCardCheckbox').checked = true;
+            } else {
+                document.getElementById('saveCardCheckbox').checked = false;
+            }
+            
+            isNewCard = true;
+            selectedCard = null;
+        }
+
+        function saveCard(cardData) {
+            const cardExists = savedCards.some(card => 
+                card.number === cardData.number && card.expiry === cardData.expiry
+            );
+            
+            if (!cardExists) {
+                savedCards.push(cardData);
+                localStorage.setItem('savedCards', JSON.stringify(savedCards));
+                showNotification('success', translations[currentLanguage].cardSaved, translations[currentLanguage].cardSavedMsg);
+            }
+        }
+
+        function showConfirmModal(cardIndex) {
+            cardToDelete = cardIndex;
+            document.getElementById('confirmDeleteModal').style.display = 'flex';
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmDeleteModal').style.display = 'none';
+            cardToDelete = null;
+        }
+
+        function confirmDeleteCard() {
+            if (cardToDelete !== null) {
+                deleteCard(cardToDelete);
+                closeConfirmModal();
+            }
+        }
+
+        function deleteCard(index) {
+            savedCards.splice(index, 1);
+            localStorage.setItem('savedCards', JSON.stringify(savedCards));
+            
+            if (selectedCard === index) {
+                selectedCard = null;
+            }
+            
+            showSavedCards();
+            showNotification('success', translations[currentLanguage].cardDeleted, translations[currentLanguage].cardDeletedMsg);
+        }
+
+        // ========== FUNCIONES DE AUTENTICACIÓN ==========
+        function openModal(type) {
+            document.getElementById('authModal').style.display = 'flex';
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('loginEmailError').style.display = 'none';
+            document.getElementById('loginPasswordError').style.display = 'none';
+            if (type === 'register') {
+                toggleAuthForm();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('authModal').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+            
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('registerName').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('forgotEmail').value = '';
+            
+            document.querySelectorAll('.error-message').forEach(err => err.style.display = 'none');
+        }
+
+        function toggleAuthForm() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const forgotForm = document.getElementById('forgotPasswordForm');
+            
+            document.querySelectorAll('.error-message').forEach(err => err.style.display = 'none');
+            
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                forgotForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                forgotForm.style.display = 'none';
+            }
+        }
+
+        function showForgotPassword() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'block';
+            document.getElementById('forgotEmailError').style.display = 'none';
+        }
+
+        function backToLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+            document.getElementById('forgotEmail').value = '';
+        }
+
+        function recoverPassword() {
+            const email = document.getElementById('forgotEmail').value.trim();
+            const errorEl = document.getElementById('forgotEmailError');
+            
+            errorEl.style.display = 'none';
+            
+            if (!email || !email.includes('@')) {
+                errorEl.style.display = 'block';
+                return;
+            }
+            
+            const userExists = users.find(u => u.email === email);
+            
+            if (!userExists) {
+                errorEl.textContent = 'Este correo no está registrado';
+                errorEl.style.display = 'block';
+                return;
+            }
+            
+            closeModal();
+            showNotification('success', translations[currentLanguage].recoverySuccess, translations[currentLanguage].recoverySuccessMsg);
+        }
+
+        function register() {
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            
+            document.getElementById('registerNameError').style.display = 'none';
+            document.getElementById('registerEmailError').style.display = 'none';
+            document.getElementById('registerPasswordError').style.display = 'none';
+            
+            let hasError = false;
+            
+            if (!name) {
+                document.getElementById('registerNameError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!email || !email.includes('@')) {
+                document.getElementById('registerEmailError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('registerPasswordError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            if (users.find(u => u.email === email)) {
+                document.getElementById('registerEmailError').textContent = 'Este correo ya está registrado';
+                document.getElementById('registerEmailError').style.display = 'block';
+                return;
+            }
+            
+            const newUser = { name, email, password };
+            users.push(newUser);
+            saveUsers(); // Guardar usuarios globalmente
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showUserInfo();
+            closeModal();
+            showNotification('success', translations[currentLanguage].registerSuccess, translations[currentLanguage].registerSuccessMsg);
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            document.getElementById('loginEmailError').style.display = 'none';
+            document.getElementById('loginPasswordError').style.display = 'none';
+            document.getElementById('loginError').style.display = 'none';
+            
+            let hasError = false;
+            
+            if (!email || !email.includes('@')) {
+                document.getElementById('loginEmailError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!password) {
+                document.getElementById('loginPasswordError').style.display = 'block';
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showUserInfo();
+                closeModal();
+                showNotification('success', translations[currentLanguage].loginSuccess, translations[currentLanguage].loginSuccessMsg);
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('authSection').style.display = 'block';
+            document.getElementById('userInfo').style.display = 'none';
+            
+            // Limpiar carrito al cerrar sesión
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function showUserInfo() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+        }
+
+        // ========== FUNCIONES DE INTERFAZ ==========
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            const allDropdowns = document.querySelectorAll('.dropdown-content');
+            allDropdowns.forEach(d => {
+                if (d.id !== id) d.style.display = 'none';
+            });
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const langNames = { es: 'Español', en: 'English', it: 'Italiano' };
+            document.getElementById('currentLang').textContent = langNames[lang];
+            toggleDropdown('langDropdown');
+            
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    if (element.tagName === 'INPUT' && element.placeholder) {
+                        // No cambiar placeholders
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            const titles = {
+                cafe: translations[lang].premiumCoffee,
+                lacteos: translations[lang].selectDairy,
+                vinos: translations[lang].exclusiveWines
+            };
+            document.getElementById('categoryTitle').textContent = titles[currentCategory];
+            
+            renderProducts();
+            if (document.getElementById('cartModal').style.display === 'flex') {
+                renderCart();
+            }
+        }
+
+        function showNotification(type, title, message) {
+            const overlay = document.getElementById('overlay');
+            const modal = document.getElementById('notificationModal');
+            const icon = document.getElementById('notificationIcon');
+            const titleEl = document.getElementById('notificationTitle');
+            const messageEl = document.getElementById('notificationMessage');
+            
+            if (type === 'success') {
+                icon.textContent = '✓';
+                icon.style.color = '#81c995';
+            } else if (type === 'error') {
+                icon.textContent = '✕';
+                icon.style.color = '#FF6B35';
+            } else if (type === 'info') {
+                icon.textContent = 'ℹ';
+                icon.style.color = '#FF6B35';
+            }
+            
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            
+            overlay.style.display = 'block';
+            modal.style.display = 'block';
+        }
+
+        function closeNotification() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('notificationModal').style.display = 'none';
+        }
+
+        // ========== EVENT LISTENERS ==========
+        function setupCardInputListeners() {
+            const cardNumberInput = document.getElementById('cardNumber');
+            const cardExpiryInput = document.getElementById('cardExpiry');
+            const cardCVVInput = document.getElementById('cardCVV');
+            
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s/g, '');
+                    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                    e.target.value = formattedValue;
+                });
+            }
+            
+            if (cardExpiryInput) {
+                cardExpiryInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value;
+                });
+            }
+            
+            if (cardCVVInput) {
+                cardCVVInput.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.replace(/\D/g, '');
+                });
+            }
+
+            document.getElementById('confirmDeleteModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeConfirmModal();
+                }
+            });
+            
+            // Configurar botones del widget Spotify
+            document.getElementById('playPauseBtn').addEventListener('click', togglePlayPause);
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.matches('.dropdown-btn') && !e.target.closest('.dropdown-content')) {
+                document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                    dropdown.style.display = 'none';
+                });
+            }
+            
+            if (e.target.id === 'productDetailModal') {
+                closeProductDetail();
+            }
+        });
+
+        // ========== INICIALIZACIÓN ==========
+        init();
+    </script>
+</body>
+</html>
